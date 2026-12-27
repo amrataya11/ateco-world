@@ -1,0 +1,163 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+@import '@fontsource/fira-mono';
+@import 'tw-animate-css';
+@import 'shadcn-svelte/tailwind.css';
+@import '@fontsource-variable/inter';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Ateco navy #23324F and its light-on-dark counterpart #8FA9CC */
+:root {
+	color-scheme: light;
+	--radius: 0.625rem;
+	--color-brand: oklch(0.318626 0.055912 262.770555);
+	--color-brand-hover: oklch(0.388584 0.062469 259.171552);
+	--color-brand-soft: oklch(0.944034 0.00971 252.812842);
+	--background: oklch(0.981449 0.004527 258.324536);
+	--foreground: var(--color-brand);
+	--card: oklch(1 0 0);
+	--card-foreground: var(--foreground);
+	--popover: var(--card);
+	--popover-foreground: var(--foreground);
+	--primary: var(--color-brand);
+	--primary-foreground: var(--card);
+	--secondary: var(--color-brand-soft);
+	--secondary-foreground: var(--foreground);
+	--muted: var(--secondary);
+	--muted-foreground: oklch(0.498086 0.042391 256.054965);
+	--accent: var(--color-brand-soft);
+	--accent-foreground: var(--foreground);
+	--destructive: oklch(0.577 0.245 27.325);
+	--border: oklch(0.913137 0.014402 254.610071);
+	--input: var(--border);
+	--ring: var(--color-brand-hover);
+	--chart-1: oklch(0.829203 0.042604 255.02928);
+	--chart-2: oklch(0.727414 0.058756 255.931255);
+	--chart-3: oklch(0.498086 0.042391 256.054965);
+	--chart-4: oklch(0.388584 0.062469 259.171552);
+	--chart-5: oklch(0.318626 0.055912 262.770555);
+	--sidebar: var(--card);
+	--sidebar-foreground: var(--foreground);
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+	--sidebar-accent: var(--accent);
+	--sidebar-accent-foreground: var(--accent-foreground);
+	--sidebar-border: var(--border);
+	--sidebar-ring: var(--ring);
+}
+
+.dark {
+	color-scheme: dark;
+	--color-brand: oklch(0.727414 0.058756 255.931255);
+	--color-brand-hover: oklch(0.829203 0.042604 255.02928);
+	--color-brand-soft: oklch(0.388584 0.062469 259.171552);
+	--background: oklch(0.210084 0.031763 264.664527);
+	--foreground: oklch(0.96826 0.006854 247.89568);
+	--card: oklch(0.287745 0.042715 259.727587);
+	--card-foreground: var(--foreground);
+	--popover: var(--card);
+	--popover-foreground: var(--foreground);
+	--primary: var(--color-brand);
+	--primary-foreground: var(--background);
+	--secondary: oklch(0.318626 0.055912 262.770555);
+	--secondary-foreground: var(--foreground);
+	--muted: var(--secondary);
+	--muted-foreground: oklch(0.774735 0.02827 255.120582);
+	--accent: var(--color-brand-soft);
+	--accent-foreground: var(--foreground);
+	--destructive: oklch(0.704 0.191 22.216);
+	--border: oklch(0.384729 0.047128 260.423027);
+	--input: var(--border);
+	--ring: var(--primary);
+	--sidebar: var(--card);
+	--sidebar-foreground: var(--foreground);
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+	--sidebar-accent: var(--accent);
+	--sidebar-accent-foreground: var(--accent-foreground);
+	--sidebar-border: var(--border);
+	--sidebar-ring: var(--ring);
+}
+
+@theme inline {
+	--font-sans: 'Inter Variable', sans-serif;
+	--font-mono: 'Fira Mono', monospace;
+	--color-primary-hover: var(--color-brand-hover);
+	--color-sidebar-ring: var(--sidebar-ring);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar: var(--sidebar);
+	--color-chart-5: var(--chart-5);
+	--color-chart-4: var(--chart-4);
+	--color-chart-3: var(--chart-3);
+	--color-chart-2: var(--chart-2);
+	--color-chart-1: var(--chart-1);
+	--color-ring: var(--ring);
+	--color-input: var(--input);
+	--color-border: var(--border);
+	--color-destructive: var(--destructive);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent: var(--accent);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-muted: var(--muted);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary: var(--secondary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary: var(--primary);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-popover: var(--popover);
+	--color-card-foreground: var(--card-foreground);
+	--color-card: var(--card);
+	--color-foreground: var(--foreground);
+	--color-background: var(--background);
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+	--radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	html {
+		@apply bg-background font-sans text-foreground;
+		min-height: 100%;
+	}
+	body {
+		font-family: Arial, Helvetica, sans-serif;
+		@apply bg-background text-foreground;
+		min-height: 100vh;
+	}
+	:where(h1) {
+		@apply text-center text-2xl;
+	}
+	:where(a:not([class])) {
+		@apply text-primary underline underline-offset-4;
+	}
+	:where(a:not([class])):hover {
+		@apply text-primary-hover;
+	}
+	:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 4px;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
+	}
+}
+	::view-transition-old(root), ::view-transition-new(root) {
+		animation: none;
+		mix-blend-mode: normal;
+}
